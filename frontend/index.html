@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DocuMind AI - Intelligent PDF Chat Assistant</title>
+    <meta name="description" content="Upload PDF documents and chat with them using DocuMind AI powered by Gemini. Quick semantic retrieval and instant smart responses.">
+    
+    <!-- Premium Fonts -->
+    <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+
+    <!-- Ambient background glows -->
+    <div class="glow-bg">
+        <div class="glow-blob-1"></div>
+        <div class="glow-blob-2"></div>
+    </div>
+
+    <!-- Header / Nav -->
+    <header>
+        <div class="nav-container">
+            <a href="/" class="logo" id="nav-logo">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+                    <path d="M19 10v1a7 7 0 0 1-14 0v-1"></path>
+                    <line x1="12" x2="12" y1="19" y2="22"></line>
+                </svg>
+                <span>DocuMind AI</span>
+            </a>
+            <nav class="nav-links">
+                <a href="/" class="btn-nav active" id="link-home">Home</a>
+                <a href="#" class="btn-nav" id="link-about">How it works</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main>
+        
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>Chat with your <span>PDF Documents</span></h1>
+            <p>Upload your research papers, manuals, reports, or books. DocuMind AI extracts, embeds, and analyzes them so you can ask questions and get instant factual answers.</p>
+        </section>
+
+        <!-- PDF Upload Form -->
+        <section class="upload-card">
+            <form id="upload-form" enctype="multipart/form-data">
+                <div class="dropzone" id="drop-zone">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" x2="12" y1="3" y2="15"></line>
+                    </svg>
+                    <h3>Drag & drop your PDF here</h3>
+                    <p>or click to browse from computer (Max 50MB)</p>
+                    <input type="file" id="file-input" name="file" accept="application/pdf">
+                </div>
+                <div id="file-details" style="display: none; margin-top: 1.5rem; text-align: left;">
+                    <div class="sidebar-doc-card">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                        </svg>
+                        <div class="doc-details">
+                            <div class="sidebar-doc-title" id="selected-file-name">filename.pdf</div>
+                            <div class="sidebar-doc-info" id="selected-file-size">0 KB</div>
+                        </div>
+                    </div>
+                    <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1rem;">
+                        <button type="button" class="btn btn-secondary" id="btn-cancel-upload">Cancel</button>
+                        <button type="submit" class="btn btn-primary" id="btn-submit-upload">
+                            <span class="btn-text">Upload and Analyze</span>
+                            <div class="spinner" id="upload-spinner" style="display: none;"></div>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <!-- Uploaded Documents Directory -->
+        <section>
+            <h2 class="doc-section-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                </svg>
+                Your Documents Library
+            </h2>
+            
+            <!-- Document List Grid -->
+            <div class="doc-grid" id="document-grid">
+                <!-- Loader placeholder -->
+                <div class="spinner-container" id="grid-loader">
+                    <div class="spinner spinner-lg"></div>
+                    <p>Loading document library...</p>
+                </div>
+                <!-- Populated dynamically via script.js -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 DocuMind AI. Crafted with Gemini API and FAISS vector stores. All rights reserved.</p>
+    </footer>
+
+    <!-- Toast container for notifications -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Main JavaScript Bundle -->
+    <script src="static/script.js"></script>
+</body>
+</html>

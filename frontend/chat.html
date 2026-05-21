@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DocuMind AI - Chat</title>
+    <meta name="description" content="Chat directly with your PDF document. Ask questions, retrieve context semantic chunks, and get Gemini intelligence responses instantly.">
+    <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+
+    <!-- Ambient background glows -->
+    <div class="glow-bg">
+        <div class="glow-blob-1"></div>
+        <div class="glow-blob-2"></div>
+    </div>
+
+    <!-- Header / Nav -->
+    <header>
+        <div class="nav-container">
+            <a href="/" class="logo" id="nav-logo">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+                    <path d="M19 10v1a7 7 0 0 1-14 0v-1"></path>
+                    <line x1="12" x2="12" y1="19" y2="22"></line>
+                </svg>
+                <span>DocuMind AI</span>
+            </a>
+            <nav class="nav-links">
+                <a href="/" class="btn-nav" id="link-home">Home</a>
+                <a href="#" class="btn-nav active" id="link-chat">Chat Workspace</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area (Layout wrapper for Chat Grid) -->
+    <main style="padding: 1.5rem 2rem;">
+        
+        <div class="chat-container">
+            
+            <!-- Sidebar: Doc details and questions history list -->
+            <aside class="chat-sidebar">
+                <div class="sidebar-header">
+                    <h2>Active Document</h2>
+                    <div class="sidebar-doc-card" id="active-doc-info">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                        </svg>
+                        <div class="doc-details">
+                            <div class="sidebar-doc-title" id="chat-doc-name">Loading filename...</div>
+                            <div class="sidebar-doc-info" id="chat-doc-size">0 Pages &bull; 0 KB</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat history list -->
+                <div class="history-list">
+                    <div class="history-list-title">Conversations History</div>
+                    <div id="chat-history-items">
+                        <!-- Loaded dynamically -->
+                        <div style="font-size: 0.8rem; color: var(--text-muted); padding: 1rem 0.5rem;">
+                            No questions asked yet.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-footer">
+                    <button class="btn btn-secondary btn-danger" style="width: 100%;" id="btn-clear-history">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="3 6 5 6 21 6"></polyline>
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                        </svg>
+                        Clear Chat History
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Chat main workspace -->
+            <section class="chat-main">
+                <!-- Chat dialogue history -->
+                <div class="chat-history-area" id="chat-history-area">
+                    
+                    <!-- Welcome dynamic default visual -->
+                    <div class="chat-welcome" id="chat-welcome-placeholder">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                        <h3>Ready to chat?</h3>
+                        <p>Ask anything about this document in the message field below. DocuMind will read the exact page snippets and respond factually using Gemini.</p>
+                    </div>
+
+                </div>
+
+                <!-- Footer input area -->
+                <div class="chat-input-area">
+                    <form id="chat-form">
+                        <div class="input-wrapper">
+                            <textarea 
+                                class="chat-input" 
+                                id="chat-input" 
+                                placeholder="Type a question about this document..." 
+                                rows="1" 
+                                required
+                            ></textarea>
+                            <button type="submit" class="btn-send" id="btn-send-message" disabled>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                                </svg>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer style="margin-top: 2rem;">
+        <p>&copy; 2026 DocuMind AI. Crafted with Gemini API and FAISS vector stores. All rights reserved.</p>
+    </footer>
+
+    <!-- Toast container for notifications -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Main JavaScript Bundle -->
+    <script src="static/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+# Python compilation files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments
+.env
+.venv
+venv/
+ENV/
+env/
+
+# Database files
+*.db
+*.sqlite3
+
+# DocuMind AI uploaded files & local vector store cache
+backend/uploads/*
+!backend/uploads/.gitkeep
+backend/vector_store/*
+!backend/vector_store/.gitkeep
+
+# Operating system files
+.DS_Store
+Thumbs.db
